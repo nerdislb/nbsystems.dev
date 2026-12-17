@@ -1,0 +1,8 @@
+{
+  "name": "nbsystems-dev",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./docs",
+    "html_handling": "auto-trailing-slash"
+  }
+}
