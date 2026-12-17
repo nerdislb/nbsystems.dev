@@ -83,7 +83,7 @@ favorites and native Android widgets. Currently in closed beta on Google Play.</
 def main() -> None:
     OUT.mkdir(exist_ok=True)
     (OUT / ".nojekyll").write_text("")
-    (OUT / "index.html").write_text(page("nbsystems.dev", INDEX))
+    # docs/index.html is maintained directly as the main nbsystems.dev site.
     for slug, (sources, title) in PAGES.items():
         text = "\n\n".join((ROOT / src).read_text() for src in sources)
         for old, new in LINK_REWRITES.items():
