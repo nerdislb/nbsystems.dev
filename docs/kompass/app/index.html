@@ -1,70 +1,121 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Palliativkompass – die App für iPhone und Android</title>
-<meta name="description" content="Informationen rund um die Palliativversorgung, ein persönliches Tagebuch, Medikamente und Termine. Kostenlos, ohne Konto, alles bleibt auf Ihrem Gerät. Inhalte von palliativkompass.at.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Palliativkompass – die App">
-<meta property="og:description" content="Informationen, Tagebuch, Medikamente und Termine. Kostenlos für iPhone und Android, ohne Konto.">
-<meta property="og:url" content="https://nerdislb.github.io/nbsystems.dev/kompass/app/">
-<meta property="og:image" content="https://nerdislb.github.io/nbsystems.dev/kompass/app/teilen.png">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:locale" content="de_AT">
-<meta name="twitter:card" content="summary_large_image">
-<style>
-:root{color-scheme:light dark;--bg:#10181a;--fg:#eef3ef;--muted:#b4c4bc;--accent:#8fd9bd;--card:#1b2a2c;--btn:#8fd9bd;--btnfg:#10181a}
-@media(prefers-color-scheme:light){:root{--bg:#f4f1e8;--fg:#17261f;--muted:#4b5f55;--accent:#0b5a47;--card:#e6e9df;--btn:#0b5a47;--btnfg:#f4f1e8}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:1.0625rem/1.65 system-ui,sans-serif}main{max-width:40rem;margin:auto;padding:2rem 1.25rem 4rem}
-header{display:flex;align-items:center;gap:1rem}header img{width:4rem;height:4rem;border-radius:.9rem}
-a{color:var(--accent);overflow-wrap:anywhere}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-h1{font-size:2rem;line-height:1.2;margin:1.5rem 0 .75rem}
-.stores{display:flex;flex-direction:column;gap:1rem;margin:2rem 0}
-.store{display:block;padding:1.1rem 1.4rem;border-radius:1rem;text-decoration:none;background:var(--card);color:var(--fg);border:2px solid transparent}
-.store strong{display:block;font-size:1.2rem}.store span{color:var(--muted)}
-.store.mine{background:var(--btn);color:var(--btnfg)}.store.mine span{color:var(--btnfg);opacity:.85}
-.store:focus-visible{outline:3px solid var(--fg);outline-offset:4px}
-.hint{font-size:.9rem;color:var(--muted);margin:.25rem 0 0}
-.qr{display:none;margin:2rem 0;padding:1.25rem;background:var(--card);border-radius:1rem;align-items:center;gap:1.25rem}
-.qr img{width:9rem;height:9rem;background:#fff;padding:.5rem;border-radius:.5rem}
-.desktop .qr{display:flex}
-ul{padding-left:1.2rem}li{margin:.4rem 0}
-.note{padding:1rem;background:var(--card);border-left:4px solid var(--accent)}
-footer{margin-top:3rem;color:var(--muted);font-size:.95rem}
-</style></head>
-<body><main>
-<header><img src="../app-icon.png" alt=""><strong>Palliativkompass</strong></header>
-<h1>Die App zum Palliativkompass</h1>
-<p>Verständliche Informationen rund um die Palliativversorgung, ein persönliches Tagebuch, Ihre Medikamente und Termine. Für Menschen mit einer lebensbegrenzenden Erkrankung und ihre An- und Zugehörigen.</p>
-
-<div class="stores" id="stores">
-<a class="store" id="ios" href="https://apps.apple.com/at/app/palliativkompass/id6823980153"><strong>iPhone: im App Store laden</strong><span>kostenlos, ab iOS 17</span></a>
-<a class="store" id="android" href="../android/"><strong>Android: herunterladen und installieren</strong><span>kostenlos, mit Anleitung in Bildern</span></a>
-</div>
-<p class="hint">Auf dem Handy heißt die App kurz „Kompass“.</p>
-
-<div class="qr"><img src="qr-app.svg" alt="QR-Code zu dieser Seite"><p>Sie sind am Computer? Scannen Sie den Code mit der Kamera Ihres Handys, dann öffnet sich diese Seite dort.</p></div>
-
-<h2>Was die App bietet</h2>
-<ul>
-<li><strong>Wissen:</strong> die Beiträge von palliativkompass.at, auch ohne Internet lesbar</li>
-<li><strong>Tagebuch:</strong> Beschwerden, Befinden und Vitalwerte festhalten und als PDF zum Arztgespräch mitnehmen</li>
-<li><strong>Medikamente und Termine:</strong> mit Erinnerungen auf Wunsch</li>
-<li><strong>Hilfe jetzt:</strong> wichtige Nummern immer griffbereit</li>
-</ul>
-<p class="note">Kostenlos, ohne Konto und ohne Werbung. Ihre Einträge bleiben auf Ihrem Gerät. Die App ersetzt keine ärztliche oder pflegerische Beratung; im Notfall wählen Sie 144.</p>
-
-<footer>Inhalte: <a href="https://palliativkompass.at">palliativkompass.at</a> · <a href="../support.de/">Hilfe und Kontakt</a> · <a href="../privacy.de/">Datenschutz</a></footer>
-</main>
-<script>
-(function(){
-  var ua = navigator.userAgent || "";
-  var touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;   // iPadOS reports itself as a Mac
-  var mine = /iPhone|iPad|iPod/.test(ua) || touchMac ? "ios" : /Android/.test(ua) ? "android" : null;
-  if (mine) {
-    var el = document.getElementById(mine);
-    el.classList.add("mine");
-    document.getElementById("stores").prepend(el);
-  } else {
-    document.documentElement.classList.add("desktop");
-  }
-})();
-</script>
-</body></html>
+<!doctype html>
+<html lang="de-AT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Palliativkompass – die kostenlose App für den Alltag in der Palliativversorgung</title>
+  <meta name="description" content="Beschwerden im Tagebuch festhalten, Medikamente und Termine im Blick behalten und Informationen zur Palliativversorgung nachlesen. Kostenlos und ohne Konto.">
+  <link rel="canonical" href="https://nbsystems.dev/kompass/app/">
+  <link rel="icon" href="../app-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Palliativkompass – die kostenlose App">
+  <meta property="og:description" content="Tagebuch, Medikamente, Termine und Wissen für Betroffene und Angehörige. Ohne Konto und ohne Werbung.">
+  <meta property="og:url" content="https://nbsystems.dev/kompass/app/">
+  <meta property="og:image" content="https://nbsystems.dev/kompass/app/teilen.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Palliativkompass: die App mit persönlichem Tagebuch und Medikamentenliste">
+  <meta property="og:locale" content="de_AT">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#00352f">
+  <style>
+    @font-face{font-family:Inter;src:url(../../fonts/Inter-Variable-Latin.woff2) format('woff2');font-weight:100 900;font-display:swap}
+    :root{--ink:#00352f;--paper:#faf6ed;--coral:#ffab91;--mint:#bde7d5;--line:#c6d3c8}
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.55 Inter,system-ui,sans-serif}
+    header,main,footer{max-width:70rem;margin:auto;padding-inline:clamp(1rem,5vw,4rem)}
+    header{display:flex;align-items:center;gap:.8rem;padding-block:1.3rem;font:clamp(1.4rem,4vw,2rem) Georgia,serif}
+    header img{border-radius:23%}
+    a{color:inherit;text-underline-offset:.2em}
+    a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+    .hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(1.25rem,4.2vw,3.8rem);border-radius:1.5rem;background:var(--ink);color:var(--paper)}
+    h1,h2,p{margin:0}
+    h1,h2{font:400 clamp(1.6rem,5.25vw,3.65rem)/1.08 Georgia,serif;letter-spacing:-.03em}
+    em{color:var(--coral)}
+    .intro{margin:1rem 0 1.6rem;max-width:32rem;text-wrap:pretty}
+    .stores{display:grid;gap:.75rem;max-width:26rem}
+    .store{display:flex;align-items:center;gap:1rem;padding:.85rem 1.15rem;border-radius:.9rem;line-height:1.4}
+    .store strong,.store small{display:block}
+    .store small{font-size:.92rem}
+    a.store{background:var(--paper);color:var(--ink);text-decoration:none}
+    a.store:hover,a.store.mine{background:var(--mint)}
+    a.store:focus-visible{outline-color:var(--coral)}
+    a.store::after{content:'↗';margin-left:auto;font-size:1.55rem}
+    .store[aria-disabled]{background:#184842;border:1px solid #6c9389}
+    .store[aria-disabled].mine{border-color:var(--coral)}
+    .store[aria-disabled] small{color:#ffbea8}
+    .store svg{flex:none;width:1.65rem;height:1.65rem}
+    .hint{font-size:.88rem;color:var(--mint);margin-top:1.2rem}
+    .phone{display:none}
+    .qr{display:flex;align-items:center;gap:1.2rem;padding-block:1.4rem;border-bottom:1px solid var(--line)}
+    .qr img{width:8rem;border-radius:.6rem}
+    .qr strong{display:block;margin-bottom:.3rem;font-size:1.15rem}
+    .mobile .qr{display:none}
+    h2{font-size:clamp(1.85rem,4vw,2.4rem);margin:2.2rem 0 1.25rem}
+    dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr));gap:1.4rem 2rem}
+    dt{font-weight:650;margin-bottom:.25rem}
+    dd{margin:0}
+    .note,footer{font-size:.92rem;color:#395b53;border-top:1px solid var(--line);margin-top:2rem;padding-top:1.35rem}
+    footer{display:flex;flex-wrap:wrap;gap:.8rem 1.5rem;padding-bottom:2rem}
+    @media(min-width:55rem){
+      .hero::before{content:'';position:absolute;inset:0 0 0 51%;z-index:-1;background:repeating-radial-gradient(ellipse 42% 60% at 63% 46%,transparent 0 15px,#276057 16px,transparent 17px);mask-image:linear-gradient(to right,transparent,#000 38%)}
+      .phone{display:block;position:absolute;right:9%;height:85%;top:9%;width:auto;border:7px solid #101917;box-shadow:0 0 0 2px #c9c4ad,0 1rem 2rem #00171299;border-radius:12% / 5.6%;transform:rotate(6deg);z-index:-1}
+      .intro{max-width:56%}
+    }
+    @media(max-width:34rem){
+      header{padding-block:1rem}header img{width:2.4rem;height:2.4rem}
+      .hero{margin-inline:-.5rem;border-radius:1.1rem}
+      h1{font-size:7.6vw}.store{padding:.8rem;gap:.75rem}.qr{flex-wrap:wrap}.qr p{flex:1 1 11rem}
+    }
+  </style>
+</head>
+<body>
+  <header><img src="../app-icon.png" width="48" height="48" alt="">Palliativkompass</header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <h1 id="title">Für den Alltag in der<br><em>Palliativversorgung.</em></h1>
+      <p class="intro">Die kostenlose App für Betroffene und Angehörige. Halten Sie Beschwerden fest und behalten Sie Medikamente und Termine im Blick.</p>
+      <div class="stores" id="stores">
+        <a class="store" id="android" href="https://play.google.com/store/apps/details?id=at.palliativkompass.app">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M4 3.6v16.8c0 1 1.1 1.6 2 1.1l14-8.4c.8-.5.8-1.7 0-2.2L6 2.5c-.9-.5-2 .1-2 1.1Z"/></svg>
+          <span><strong>Android</strong><small>Bei Google Play laden</small></span>
+        </a>
+        <div class="store" id="ios" role="link" aria-disabled="true">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5.5" y="1.5" width="13" height="21" rx="3"/><path d="M10 19.5h4"/></svg>
+          <span><strong>iPhone · App Store</strong><small>Vorübergehend nicht verfügbar</small></span>
+        </div>
+      </div>
+      <p class="hint">Auf Ihrem Handy heißt die App „Kompass“.</p>
+      <img class="phone" src="../../img/shot-kompass.jpg" width="640" height="1385" alt="Tagebuchansicht mit einem beispielhaften Symptomverlauf">
+    </section>
+    <script>
+      const ua = navigator.userAgent;
+      const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 0);
+      if (ios || /Android/.test(ua)) {
+        const store = document.getElementById(ios ? 'ios' : 'android');
+        store.classList.add('mine');
+        document.getElementById('stores').prepend(store);
+        document.documentElement.classList.add('mobile');
+      }
+    </script>
+    <div class="qr">
+      <img src="qr-app.svg" width="128" height="128" alt="QR-Code für nbsystems.dev/kompass/app/">
+      <p><strong>Am Handy öffnen</strong>Scannen Sie den QR-Code mit Ihrer Handykamera, um diese Seite auf Ihrem Gerät zu öffnen.</p>
+    </div>
+    <h2>Was die App bietet</h2>
+    <dl>
+      <div><dt>Persönliches Tagebuch</dt><dd>Notieren Sie Ihr Befinden und Ihre Vitalwerte. Zum Arztgespräch können Sie den Verlauf als PDF mitnehmen.</dd></div>
+      <div><dt>Medikamente und Termine</dt><dd>Tragen Sie Einnahmen und Termine ein und lassen Sie sich auf Wunsch daran erinnern.</dd></div>
+      <div><dt>Wissen zum Nachlesen</dt><dd>Lesen Sie die Beiträge von <a href="https://palliativkompass.at/">palliativkompass.at</a> in der App auch ohne Internetverbindung.</dd></div>
+      <div><dt>Hilfe jetzt</dt><dd>Finden Sie wichtige Telefonnummern direkt in der App. Im Notfall wählen Sie in Österreich 144.</dd></div>
+    </dl>
+    <p class="note">Ohne Konto und ohne Werbung. Ihre Einträge bleiben auf Ihrem Gerät. Die App ersetzt keine ärztliche oder pflegerische Beratung.</p>
+    <footer>
+      <a href="Palliativkompass-App.pdf">Flyer herunterladen (PDF, A5)</a>
+      <a href="../support.de/">Hilfe und Kontakt</a>
+      <a href="../privacy.de/">Datenschutz</a>
+      <a href="../../impressum.html">Impressum</a>
+    </footer>
+  </main>
+</body>
+</html>
