@@ -1,15 +1,17 @@
 """Build the static nbsystems.dev pages from the Markdown sources in src/.
 
 Run: uv run --with markdown python build.py
-Output goes to docs/ (served by GitHub Pages).
+Output goes to docs/ (Cloudflare Workers Static Assets).
 """
 import html
 import pathlib
+from html.parser import HTMLParser
 
 import markdown
 
 ROOT = pathlib.Path(__file__).parent
 OUT = ROOT / "docs"
+ORIGIN = "https://nbsystems.dev"
 
 PAGES = {
     "privacy": (["src/privacy.md"], "nbOS Launcher Privacy Policy"),
@@ -43,7 +45,9 @@ li { margin: .35rem 0; } footer { margin-top: 3rem; color: var(--muted); font-si
 """
 
 
-def page(title: str, body: str, up: str = "", drive: bool = False) -> str:
+def page(slug: str, title: str, body: str) -> str:
+    up = "../"
+    drive = slug.startswith("nerdbase-backup")
     navigation = (f'<a href="{up}nerdbase-backup/">About</a><a href="{up}nerdbase-backup-privacy/">Privacy</a>'
                   if drive else f'<a href="{up}privacy/">Privacy</a><a href="{up}licenses/">Licenses</a>')
     contact = ('Maintainer: <a href="https://github.com/nerdislb">nerdislb</a> · '
@@ -57,6 +61,7 @@ def page(title: str, body: str, up: str = "", drive: bool = False) -> str:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
+<link rel="canonical" href="{ORIGIN}/{slug}/">
 <style>{STYLE}</style>
 </head>
 <body>
@@ -70,14 +75,39 @@ def page(title: str, body: str, up: str = "", drive: bool = False) -> str:
 """
 
 
-INDEX = """<h1>nbOS Launcher</h1>
-<p>A calm Android launcher inspired by terminal interfaces: an O1 home with clock rings, a ring timer,
-favorites and native Android widgets. Currently in closed beta on Google Play.</p>
-<ul>
-<li><a href="privacy/">Privacy policy</a></li>
-<li><a href="licenses/">Licenses (visual assets and third-party notices)</a></li>
-</ul>
-"""
+class SearchMetadata(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.canonicals = []
+        self.noindex = False
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if tag == "link" and values.get("rel") == "canonical":
+            self.canonicals.append(values.get("href"))
+        if tag == "meta" and values.get("name") in ("robots", "googlebot"):
+            if "noindex" in values.get("content", "").lower():
+                self.noindex = True
+
+
+def write_sitemap() -> None:
+    urls = []
+    for path in sorted(OUT.rglob("*.html")):
+        meta = SearchMetadata()
+        meta.feed(path.read_text().split("</head>", 1)[0])
+        if meta.noindex:
+            continue
+        relative = path.relative_to(OUT).as_posix()
+        route = relative.removesuffix("index.html") if path.name == "index.html" else relative.removesuffix(".html")
+        url = f"{ORIGIN}/{route}"
+        if meta.canonicals != [url]:
+            raise ValueError(f"{path}: expected exactly one canonical pointing to {url}")
+        urls.append(f"  <url><loc>{html.escape(url)}</loc></url>")
+    (OUT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(urls) + "\n</urlset>\n"
+    )
 
 
 def main() -> None:
@@ -90,8 +120,9 @@ def main() -> None:
             text = text.replace(old, new)
         body = markdown.markdown(text, extensions=["sane_lists"])
         (OUT / slug).mkdir(exist_ok=True)
-        (OUT / slug / "index.html").write_text(page(title, body, up="../", drive=slug.startswith("nerdbase-backup")))
+        (OUT / slug / "index.html").write_text(page(slug, title, body))
         print("built", slug)
+    write_sitemap()
 
 
 if __name__ == "__main__":
