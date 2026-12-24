@@ -276,3 +276,7 @@ details p { max-width: 82ch; }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+.tech { margin-top:1.5rem; border-top:1px solid var(--border); padding-top:1rem; }
+.tech summary { cursor:pointer; font-weight:640; color:var(--accent); }
+.tech p { max-width:70ch; margin-top:.65rem; }

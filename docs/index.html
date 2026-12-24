@@ -26,10 +26,66 @@
     "url": "https://nbsystems.dev/",
     "logo": "https://nbsystems.dev/img/icon-180.png",
     "email": "support@nbsystems.dev",
-    "address": {"@type": "PostalAddress", "addressLocality": "Graz", "addressRegion": "Steiermark", "addressCountry": "AT"},
-    "areaServed": "Österreich",
-    "founder": {"@type": "Person", "name": "Bernhard Slatinšek"},
-    "knowsAbout": ["Webdesign", "Webentwicklung", "iOS-Entwicklung", "Android-Entwicklung"]
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Graz",
+      "addressRegion": "Steiermark",
+      "addressCountry": "AT"
+    },
+    "areaServed": [
+      "Graz",
+      "Steiermark",
+      "Österreich"
+    ],
+    "founder": {
+      "@type": "Person",
+      "name": "Bernhard Slatinšek"
+    },
+    "knowsAbout": [
+      "Webdesign",
+      "Webentwicklung",
+      "iOS-Entwicklung",
+      "Android-Entwicklung"
+    ],
+    "@id": "https://nbsystems.dev/#unternehmen",
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Webdesign und App-Entwicklung in Graz",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "url": "https://nbsystems.dev/#webdesign-graz",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Webdesign für Betriebe und Vereine",
+            "areaServed": [
+              "Graz",
+              "Steiermark",
+              "Österreich"
+            ],
+            "provider": {
+              "@id": "https://nbsystems.dev/#unternehmen"
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "url": "https://nbsystems.dev/#app-entwicklung-graz",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "App-Entwicklung für iOS und Android",
+            "areaServed": [
+              "Graz",
+              "Steiermark",
+              "Österreich"
+            ],
+            "provider": {
+              "@id": "https://nbsystems.dev/#unternehmen"
+            }
+          }
+        }
+      ]
+    }
   }
   </script>
 </head>
@@ -55,7 +111,7 @@
     <div class="intro-copy">
       <p class="kicker">Webdesign &amp; App-Entwicklung</p>
       <h1 id="intro">Websites und<br>Apps aus <span>Graz.</span></h1>
-      <p class="lead">Ich bin Bernhard Slatinšek. Ich entwickle Websites für Betriebe und Vereine und native Apps für iPhone und Android. Mein Schwerpunkt sind Anwendungen für Gesundheit und Pflege.</p>
+      <p class="lead">Ich bin Bernhard Slatinšek. In Graz entwickle ich Websites für Betriebe und Vereine sowie Apps für iPhone und Android. Mein Schwerpunkt sind Anwendungen für Gesundheit und Pflege.</p>
       <div class="actions">
         <a class="btn primary" href="#kontakt">Projekt anfragen <span aria-hidden="true">↗</span></a>
         <a class="btn secondary" href="#angebot">Preise ansehen <span aria-hidden="true">↓</span></a>
@@ -70,19 +126,19 @@
         <img class="phone chess" src="/img/shot-zwischenzug.jpg" alt="Schachbrett und Zugliste der App Zwischenzug" width="640" height="1385">
         <img class="phone diary" src="/img/shot-kompass.jpg" alt="Symptomverlauf und Vitalwerte im Palliativkompass mit Beispieldaten" width="640" height="1385" fetchpriority="high">
       </div>
-      <figcaption><a href="#kompass">Palliativkompass</a> <span aria-hidden="true">/</span> <a href="#zwischenzug">Zwischenzug</a></figcaption>
+      <figcaption><a href="/kompass/app/">Palliativkompass</a> <span aria-hidden="true">/</span> <a href="/zwischenzug/">Zwischenzug</a></figcaption>
     </figure>
   </section>
 
   <section class="band offers" id="angebot" aria-labelledby="angebot-h">
     <div class="container">
       <p class="kicker">Leistungen &amp; Preise</p>
-      <h2 id="angebot-h">Was kostet Ihr Projekt?</h2>
+      <h2 id="angebot-h">Webdesign und App-Entwicklung in Graz</h2>
       <div class="offers-grid">
         <article class="offer">
           <svg class="service-icon" aria-hidden="true" viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="3"/><path d="M3 11h26M8 8h1m3 0h1m-4 9h14M9 21h7"/></svg>
-          <h3>Websites</h3>
-          <p>Sie liefern Texte und Bilder. Ich gestalte die Seite, setze sie für Handy und Desktop um und binde Impressum und Datenschutz ein. Ohne Tracking oder Werbenetzwerke.</p>
+          <h3 id="webdesign-graz">Websites für Betriebe und Vereine</h3>
+          <p>Öffnungszeiten, Anfahrt oder der nächste Vereinsabend sollen auch am Handy sofort zu finden sein. Sie liefern Texte und Bilder. Ich gestalte und programmiere Ihre Website inklusive Impressum und Datenschutz, ohne Tracking.</p>
           <dl class="prices">
             <div><dt>Vereinsseite <small>Eine Seite mit Terminen und Kontakt</small></dt><dd>ab 490 €</dd></div>
             <div><dt>Digitale Visitenkarte <small>Eine Startseite für Ihren Betrieb</small></dt><dd>ab 790 €</dd></div>
@@ -94,7 +150,7 @@
         </article>
         <article class="offer">
           <svg class="service-icon" aria-hidden="true" viewBox="0 0 32 32"><rect x="7" y="2" width="18" height="28" rx="4"/><path d="M13 6h6m-5 20h4M14 12l-3 4 3 4m4-8 3 4-3 4"/></svg>
-          <h3>Apps für iOS &amp; Android</h3>
+          <h3 id="app-entwicklung-graz">Apps für iOS &amp; Android</h3>
           <p>Zum Beispiel ein Tagebuch für Angehörige oder eine Checkliste, die auch ohne Internet funktioniert. Ich entwickle direkt für das jeweilige Gerät mit SwiftUI und Kotlin.</p>
           <dl class="prices">
             <div><dt>Konzept &amp; Machbarkeit <small>Entwürfe der Ansichten, Bedienabläufe und Aufwandsschätzung</small></dt><dd>490 €</dd></div>
@@ -128,25 +184,29 @@
         <img src="/img/zwischenzug.png" alt="" width="54" height="54" loading="lazy">
         <h3>Zwischenzug</h3>
         <p>Zu zweit am iPhone, gegen den Computer oder mit Freunden über Game Center spielen. Danach die Partie analysieren und als PDF ausdrucken.</p>
-        <a class="link" href="/zwischenzug/support.de/">Anleitung &amp; Hilfe <span aria-hidden="true">→</span></a>
-        <a class="store" href="https://apps.apple.com/us/app/zwischenzug-chess/id6830507548">US-App-Store <span aria-hidden="true">↗</span></a>
+        <a class="link" href="/zwischenzug/">Zur App <span aria-hidden="true">→</span></a>
+        <a class="store" href="/zwischenzug/support.de/">Hilfe</a>
       </article>
       <article>
         <img src="/img/rechenkreuz.png" alt="" width="54" height="54" loading="lazy">
         <h3>Rechenkreuz</h3>
         <p>Drei Zeilen, drei Spalten, sechs Rechnungen und genau eine Lösung. Jeden Abend um 20 Uhr gibt es ein neues Zahlenrätsel fürs iPhone.</p>
-        <a class="link" href="/rechenkreuz/support.de/">Anleitung &amp; Hilfe <span aria-hidden="true">→</span></a>
-        <a class="store" href="https://apps.apple.com/us/app/rechenkreuz/id6832989431">US-App-Store <span aria-hidden="true">↗</span></a>
+        <a class="link" href="/rechenkreuz/">Zur App <span aria-hidden="true">→</span></a>
+        <a class="store" href="/rechenkreuz/support.de/">Hilfe</a>
       </article>
       <article>
         <img src="/sudoku/app-icon.png" alt="" width="54" height="54" loading="lazy">
         <h3>Sudoku Lernheft</h3>
-        <p>Eine Randnotiz erklärt den nächsten logischen Schritt, ohne die Zahl zu verraten. Zwölf Techniken lassen sich am iPhone in kurzen Lektionen üben.</p>
-        <a class="link" href="/sudoku/support.de/">Anleitung &amp; Hilfe <span aria-hidden="true">→</span></a>
-        <a class="store" href="https://apps.apple.com/us/app/sudoku-workbook/id6829293499">US-App-Store <span aria-hidden="true">↗</span></a>
+        <p>Eine Randnotiz zeigt, welche Felder für den nächsten logischen Schritt wichtig sind. Zwölf Techniken lassen sich am iPhone in kurzen Lektionen üben.</p>
+        <a class="link" href="/sudoku/">Zur App <span aria-hidden="true">→</span></a>
+        <a class="store" href="/sudoku/support.de/">Hilfe</a>
       </article>
     </div>
     <aside class="pilot"><strong>SchichtPilot · in der Testphase</strong> Die App übernimmt Schichten aus einem Foto oder PDF des Dienstplans in den eigenen Kalender.</aside>
+    <details class="tech"><summary>Weitere Projekte und technische Hinweise</summary>
+      <p><a href="/nerdbase-backup/" lang="en">nerdbase-backup</a> bindet mein eigenes Google Drive in den Dateimanager ein. Änderungen werden synchronisiert. Das Werkzeug ist privat und erstellt keine unabhängige Sicherung.</p>
+      <p>Für den nbOS Launcher finden Sie hier die <a href="/privacy/" hreflang="en">Datenschutzhinweise</a> und <a href="/licenses/" hreflang="en">Open-Source-Lizenzen</a> auf Englisch.</p>
+    </details>
   </section>
 
   <section class="band process" id="ablauf" aria-labelledby="ablauf-h">
@@ -158,6 +218,8 @@
         <li><h3>Mein Angebot</h3><p>Wir klären offene Fragen im Gespräch. Danach erhalten Sie Umfang, Kosten und Zeitplan schriftlich.</p></li>
         <li><h3>Entwicklung &amp; Start</h3><p>Sie testen Zwischenstände, ich arbeite Ihr Feedback ein und veröffentliche das Ergebnis. Auf Wunsch bleibe ich für die Betreuung da.</p></li>
       </ol>
+      <details><summary>Was brauche ich für eine erste Anfrage?</summary><p>Nennen Sie mir kurz Ihren Betrieb oder Verein, wer die Seite nutzen soll und was Besucher dort erledigen möchten. Falls Sie schon eine Website haben, schicken Sie den Link mit. Ein fertiges Konzept ist dafür nicht nötig.</p></details>
+      <details><summary>Arbeiten Sie auch außerhalb von Graz?</summary><p>Ja. Mein Standort ist Graz, ich übernehme Projekte in der Steiermark und in ganz Österreich. Sie können mir Ihre Idee direkt <a href="#kontakt">per E-Mail schildern</a>.</p></details>
       <details><summary>Welche Projekte übernehme ich nicht?</summary><p>Ich biete keine zertifizierungspflichtigen Medizinprodukte für Diagnosen oder Therapieempfehlungen, keine Lager- oder Intralogistik-Software, keine reine Druck- oder Logogestaltung und keine 24/7-Bereitschaft an.</p></details>
     </div>
   </section>
