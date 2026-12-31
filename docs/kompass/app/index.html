@@ -41,9 +41,6 @@
     a.store:hover,a.store.mine{background:var(--mint)}
     a.store:focus-visible{outline-color:var(--coral)}
     a.store::after{content:'↗';margin-left:auto;font-size:1.55rem}
-    .store[aria-disabled]{background:#184842;border:1px solid #6c9389}
-    .store[aria-disabled].mine{border-color:var(--coral)}
-    .store[aria-disabled] small{color:#ffbea8}
     .store svg{flex:none;width:1.65rem;height:1.65rem}
     .hint{font-size:.88rem;color:var(--mint);margin-top:1.2rem}
     .phone{display:none}
@@ -80,10 +77,10 @@
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M4 3.6v16.8c0 1 1.1 1.6 2 1.1l14-8.4c.8-.5.8-1.7 0-2.2L6 2.5c-.9-.5-2 .1-2 1.1Z"/></svg>
           <span><strong>Android</strong><small>Bei Google Play laden</small></span>
         </a>
-        <div class="store" id="ios" role="link" aria-disabled="true">
+        <a class="store" id="ios" href="https://apps.apple.com/at/app/palliativkompass/id6823980153">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5.5" y="1.5" width="13" height="21" rx="3"/><path d="M10 19.5h4"/></svg>
-          <span><strong>iPhone · App Store</strong><small>Vorübergehend nicht verfügbar</small></span>
-        </div>
+          <span><strong>iPhone</strong><small>Im App Store Österreich laden</small></span>
+        </a>
       </div>
       <p class="hint">Auf Ihrem Handy heißt die App „Kompass“.</p>
       <img class="phone" src="../../img/shot-kompass.jpg" width="640" height="1385" alt="Tagebuchansicht mit einem beispielhaften Symptomverlauf">
